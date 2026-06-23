@@ -1,0 +1,734 @@
+/* --- RESET & BASE STYLES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0f0f0f;
+    color: #ffffff;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* --- VARIABEL WARNA PREMIUM --- */
+:root {
+    --bg-dark: #0f0f0f;
+    --bg-card: #1a1a1a;
+    --accent-gold: #c5a880;
+    --accent-gold-hover: #e0c39e;
+    --text-muted: #a0a0a0;
+    --border-color: #2a2a2a;
+}
+
+/* --- SISTEM ANIMASI SCROLL ADVANCED --- */
+.reveal-up, .reveal-left, .reveal-right, .reveal-zoom {
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal-up { transform: translateY(60px); }
+.reveal-left { transform: translateX(-60px); }
+.reveal-right { transform: translateX(60px); }
+.reveal-zoom { transform: scale(0.93); }
+
+/* Memicu Aktivasi Animasi */
+.reveal-up.active, .reveal-left.active, .reveal-right.active, .reveal-zoom.active {
+    opacity: 1;
+    transform: translate(0) scale(1);
+}
+
+/* Staggered Delay */
+.delay-1 { transition-delay: 0.15s; }
+.delay-2 { transition-delay: 0.3s; }
+.delay-3 { transition-delay: 0.45s; }
+
+/* --- REUSABLE COMPONENTS --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+@media (max-width: 768px) {
+    .section-padding { padding: 60px 0; }
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--accent-gold);
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 576px) {
+    .section-title h2 { font-size: 1.9rem; }
+}
+
+.section-title p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 300;
+}
+
+.btn-gold {
+    display: inline-block;
+    background-color: transparent;
+    color: var(--accent-gold);
+    border: 1px solid var(--accent-gold);
+    padding: 12px 32px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.btn-gold:hover {
+    background-color: var(--accent-gold);
+    color: var(--bg-dark);
+    box-shadow: 0 0 20px rgba(197, 168, 128, 0.4);
+}
+
+/* --- FLOATING WHATSAPP OVERLAY --- */
+.floating-wa {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25D366;
+    color: #ffffff;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.9rem;
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+    z-index: 9999;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.3s ease;
+}
+
+.floating-wa:hover {
+    transform: scale(1.15);
+    background-color: #20ba5a;
+}
+
+@media (max-width: 576px) {
+    .floating-wa { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 1.6rem; }
+}
+
+/* --- NAVBAR --- */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: rgba(15, 15, 15, 0.92);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 1000;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo span { color: var(--accent-gold); }
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+}
+
+.nav-links a {
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: #ffffff;
+    padding: 6px 0;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--accent-gold);
+}
+
+@media (max-width: 768px) {
+    .navbar { justify-content: center; flex-direction: column; height: auto; padding: 15px 0; gap: 10px; }
+    .nav-links { flex-wrap: wrap; justify-content: center; gap: 15px; }
+    .nav-links a { font-size: 0.8rem; }
+}
+
+/* --- HERO SECTION (BERANDA) --- */
+#beranda {
+    height: 100vh;
+    min-height: 600px;
+    background: linear-gradient(rgba(0,0,0,0.65), rgba(15,15,15,1)), url('https://images.unsplash.com/photo-1611245329358-580bef54420c?auto=format&fit=crop&q=80&w=1920') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.hero-content h1 span {
+    color: var(--accent-gold);
+    font-style: italic;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 700px;
+    margin: 0 auto 40px auto;
+    font-weight: 300;
+}
+
+@media (max-width: 992px) {
+    .hero-content h1 { font-size: 3rem; }
+    .hero-content p { font-size: 1rem; }
+}
+@media (max-width: 576px) {
+    .hero-content h1 { font-size: 2.2rem; }
+}
+
+/* --- LAYANAN --- */
+#layanan { background-color: var(--bg-dark); }
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 45px 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-gold);
+}
+
+.service-icon {
+    font-size: 2.5rem;
+    color: var(--accent-gold);
+    margin-bottom: 25px;
+}
+
+.service-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.service-card p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 300;
+}
+
+/* --- SEBELUM DAN SESUDAH (SLIDER INTERAKTIF ENGINE) --- */
+#sebelum-sesudah {
+    background-color: #141414;
+}
+
+/* Modifikasi khusus agar 1 kotak ini berada di tengah dan proporsional */
+.comparison-box.single-box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 24px;
+    max-width: 850px; /* Membatasi lebar agar pas di mata saat layar PC */
+    margin: 0 auto;    /* Trik membuat kotak otomatis ke tengah */
+}
+
+.comparison-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.img-wrapper {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.img-wrapper img {
+    width: 100%;
+    height: 280px; /* Tinggi gambar yang ideal untuk layout satu kotak */
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.img-wrapper:hover img {
+    transform: scale(1.04);
+}
+
+/* Label Tag Elegan */
+.img-wrapper .label-tag {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 5px 14px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    z-index: 3;
+}
+
+.img-wrapper .tag-before {
+    color: var(--accent-gold);
+    border: 1px solid var(--accent-gold);
+}
+
+.img-wrapper .tag-after {
+    color: #ffffff;
+    border: 1px solid #444444;
+}
+
+.comparison-box h3 {
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+}
+
+.comparison-box p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 300;
+}
+
+/* --- RESPONSIVE SCREEN ADJUSTMENT --- */
+@media (max-width: 576px) {
+    .comparison-images {
+        grid-template-columns: 1fr; /* Otomatis bertumpuk atas-bawah di layar HP */
+        gap: 12px;
+    }
+    .img-wrapper img {
+        height: 200px; /* Tinggi disesuaikan agar tidak terlalu memanjang di HP */
+    }
+    .comparison-box.single-box {
+        padding: 16px;
+    }
+}
+
+/* Untuk perangkat sangat kecil agar rasionya aman */
+@media (max-width: 576px) {
+    .comparison-slider { aspect-ratio: 4 / 3; }
+}
+
+.slider-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+}
+
+.img-before {
+    width: 50%; /* Lebar awal default dikontrol JS */
+    z-index: 2;
+}
+
+/* Label Teks di Atas Gambar */
+.label-tag {
+    position: absolute;
+    bottom: 20px;
+    background-color: rgba(0, 0, 0, 0.75);
+    color: #ffffff;
+    padding: 6px 14px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    pointer-events: none;
+}
+
+.tag-before { left: 20px; color: var(--accent-gold); }
+.tag-after { right: 20px; }
+
+@media (max-width: 576px) {
+    .label-tag { font-size: 0.65rem; padding: 4px 8px; bottom: 10px; }
+    .tag-before { left: 10px; }
+    .tag-after { right: 10px; }
+}
+
+/* Invisible Range Input Yang Menutupi Elemen */
+.slider-input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: ew-resize;
+    z-index: 10;
+}
+
+/* Garis Batas Tengah */
+.slider-line {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 3px;
+    height: 100%;
+    background-color: var(--accent-gold);
+    transform: translateX(-50%);
+    z-index: 5;
+    pointer-events: none;
+    box-shadow: 0 0 10px rgba(197, 168, 128, 0.8);
+}
+
+/* Tombol Bulat di Tengah Garis */
+.slider-line::before {
+    content: '\f07e';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    background-color: var(--bg-dark);
+    border: 2px solid var(--accent-gold);
+    color: var(--accent-gold);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.85rem;
+    box-shadow: 0 0 15px rgba(0,0,0,0.6);
+}
+
+@media (max-width: 576px) {
+    .slider-line::before { width: 34px; height: 34px; font-size: 0.75rem; }
+}
+
+/* --- HASIL KERJA --- */
+#hasil-kerja { background-color: var(--bg-dark); }
+
+.showcase-item {
+    display: flex;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    margin-bottom: 50px;
+    overflow: hidden;
+}
+
+.showcase-item:nth-child(even) { flex-direction: row-reverse; }
+
+.showcase-img {
+    flex: 1;
+    min-height: 380px;
+    background-position: center;
+    background-size: cover;
+}
+
+.showcase-info {
+    flex: 1;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.showcase-info .category {
+    color: var(--accent-gold);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.showcase-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.showcase-info p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 300;
+    margin-bottom: 30px;
+}
+
+.specs {
+    display: flex;
+    gap: 30px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 20px;
+}
+
+.spec-item span {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.spec-item p {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 992px) {
+    .showcase-item, .showcase-item:nth-child(even) { flex-direction: column; }
+    .showcase-img { min-height: 280px; }
+    .showcase-info { padding: 35px 24px; }
+}
+
+/* --- GALERI --- */
+#galeri { background-color: #141414; }
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    height: 260px;
+    border: 1px solid var(--border-color);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.gallery-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(15, 15, 15, 0.88);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    padding: 20px;
+}
+
+.gallery-item:hover img { transform: scale(1.08); }
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+
+.gallery-overlay h4 {
+    color: var(--accent-gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.gallery-overlay p {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+
+/* --- KONTAK ROW GRID --- */
+#kontak { background-color: var(--bg-dark); }
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+}
+
+.contact-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 40px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.contact-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent-gold);
+    box-shadow: 0 12px 30px rgba(197, 168, 128, 0.12);
+}
+
+.contact-icon {
+    font-size: 2.2rem;
+    color: var(--accent-gold);
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.contact-card:hover .contact-icon {
+    transform: scale(1.12);
+}
+
+.contact-card h4 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.contact-card p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 300;
+    word-break: break-all; /* Mencegah overflow teks email panjang di mobile */
+}
+
+/* --- FOOTER --- */
+footer {
+    background-color: #0a0a0a;
+    border-top: 1px solid var(--border-color);
+    padding: 35px 0;
+    text-align: center;
+}
+
+footer p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 300;
+}
+
+/* Mengatur agar video berperilaku sama persis seperti gambar galeri */
+.gallery-item video.gallery-media {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Memotong video secara proporsional agar memenuhi kotak */
+    transition: transform 0.6s ease;
+}
+
+/* Efek zoom tipis pada video saat di-hover */
+.gallery-item:hover video.gallery-media {
+    transform: scale(1.08);
+}
+
+/* Mengatur agar video tetap rapi di dalam kotak galeri */
+.gallery-item video.gallery-media {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Khusus untuk video item, kita buat overlay teks menghilang saat video di-hover 
+   agar pengguna bisa melihat tombol kontrol (Play/Pause) dengan jelas */
+.gallery-item.video-item:hover .gallery-overlay {
+    opacity: 0; /* Mengubah ini ke 0 agar overlay hilang saat kursor di atas video */
+    pointer-events: none; /* Memastikan overlay tidak menghalangi klik pada tombol video */
+}
+
+/* 1. Tampilan awal video di dalam kotak galeri agar tetap rapi & sejajar */
+.gallery-item video.gallery-media {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Mengisi kotak galeri dengan rapi */
+    display: block;
+    background-color: #000000;
+    transition: transform 0.6s ease;
+}
+
+.gallery-item:hover video.gallery-media {
+    transform: scale(1.05);
+}
+
+/* Sembunyikan overlay teks saat kursor di atas kotak video agar tombol klik aman */
+.gallery-item.video-item:hover .gallery-overlay {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   KODE UTAMA: FIX VIDEO SAAT DIPERBESAR (FULLSCREEN) DI SEMUA PERANGKAT
+   ========================================================================== */
+
+/* Ketika diperbesar di Android, PC, dan Browser Modern */
+.gallery-media:fullscreen {
+    object-fit: contain !important; /* Mengembalikan ke rasio asli tanpa terpotong */
+    background-color: #000000;      /* Memberikan latar belakang hitam jika ada ruang sisa */
+}
+
+/* Khusus untuk perangkat Apple iOS (iPhone & iPad Safari lama/baru) */
+.gallery-media:-webkit-full-screen {
+    object-fit: contain !important;
+    background-color: #000000;
+}
+
+/* Untuk browser berbasis lama lainnya */
+.gallery-media:-moz-full-screen {
+    object-fit: contain !important;
+}
+.gallery-media:-ms-fullscreen {
+    object-fit: contain !important;
+}
